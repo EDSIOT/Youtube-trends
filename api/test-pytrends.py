@@ -2,10 +2,10 @@ from pytrends.request import TrendReq
 
 pytrends = TrendReq(hl='fr-FR', tz=60)
 
-# Test 1 : tendances quotidiennes pour un pays
 try:
-    df = pytrends.trending_searches(pn='france')
-    print("✅ trending_searches OK")
-    print(df.head(10))
+    pytrends.build_payload(kw_list=['gaming'], timeframe='now 7-d', geo='FR')
+    df = pytrends.interest_over_time()
+    print("✅ interest_over_time OK")
+    print(df)
 except Exception as e:
-    print(f"❌ Erreur trending_searches: {e}")
+    print(f"❌ Erreur: {e}")
